@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>The Older Adult Safety Check — SafeLife by The Snag Tag</title>
+<meta name="description" content="7 real checks for your exact life stage — 65-79, 80-89 or 90+. Free, 5 minutes, no signup — from The Snag Tag.">
+<style>
+:root{
+  --accent:#E11D48; --accent-dark:#BE123C; --accent-rgb:225,29,72;
+}
+body[data-mode="light"], body{
+  --bg:#F9F6F0; --surface:#FFFFFF; --surface-2:#EDE6D6; --tile:#F9F6F0;
+  --ink:#0D1B2A; --ink-mid:#3A4A5C; --ink-soft:#6B7A8D; --line:#E4DBC8;
+  --navy:#0D1B2A; --navy-2:#132335;
+  --safe:#15803D; --safe-bg:#E7F5EC;
+  --flag:#B45309; --flag-bg:#FDF1DF;
+}
+body[data-mode="dark"]{
+  --bg:#0B1420; --surface:#13202F; --surface-2:#1C2C3E; --tile:#0F1A28;
+  --ink:#EDF2F7; --ink-mid:#B7C4D1; --ink-soft:#8194A7; --line:#243549;
+  --navy:#0D1B2A; --navy-2:#0A1622;
+  --safe:#4ADE80; --safe-bg:#122A1C;
+  --flag:#FBBF6B; --flag-bg:#2E2311;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
+}
+h1,h2,h3,h4{font-family:'Sora',Inter,sans-serif; margin:0}
+::selection{background:rgba(var(--accent-rgb),.35)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.topbar{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff;
+  padding:12px 18px; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.topbar-left{display:flex; align-items:center; gap:10px}
+.topbar-logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;flex:none}
+.topbar-logo svg{width:18px;height:18px;stroke:#0D1B2A}
+.topbar-name{font-weight:700; font-size:16px; letter-spacing:-.2px}
+.topbar-name span{color:var(--accent)}
+.topbar-sub{font-size:11px; color:rgba(255,255,255,.6); font-weight:500}
+.topbar-tools{display:flex; gap:6px}
+.tool-btn{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16); color:#fff; border-radius:8px; padding:7px 10px; font-size:13px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:5px}
+.tool-btn:hover{background:rgba(255,255,255,.17)}
+
+.progress-wrap{position:sticky; top:56px; z-index:19; background:var(--bg); padding:10px 18px 8px; border-bottom:1px solid var(--line)}
+.progress-track{height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; max-width:640px; margin:0 auto}
+.progress-fill{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-dark)); border-radius:99px; transition:width .35s ease; width:0%}
+.progress-label{max-width:640px; margin:6px auto 0; font-size:12px; color:var(--ink-soft); font-weight:600; display:flex; justify-content:space-between}
+
+main{max-width:640px; margin:0 auto; padding:28px 20px 90px}
+.screen{display:none; animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+.hook-badge{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--flag); font-weight:700; font-size:12.5px; padding:5px 12px; border-radius:99px; margin-bottom:18px}
+.hook h1{font-size:clamp(1.7rem,6vw,2.3rem); line-height:1.15; margin-bottom:14px}
+.hook h1 em{font-style:normal; color:var(--accent-dark)}
+body[data-mode="dark"] .hook h1 em{color:var(--accent)}
+.hook p.lede{font-size:1.05rem; color:var(--ink-mid); margin-bottom:22px}
+.hook-facts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:26px}
+.hook-fact{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center}
+.hook-fact .n{font-family:'Sora',sans-serif; font-size:1.4rem; font-weight:700; color:var(--accent-dark)}
+body[data-mode="dark"] .hook-fact .n{color:var(--accent)}
+.hook-fact .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:12px; padding:15px 22px; font-size:16px; font-weight:700; cursor:pointer;
+  border:none; width:100%; text-align:center;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark)); color:#fff; box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--surface); color:var(--ink); border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{padding:10px 16px; font-size:14px; width:auto}
+.hint-row{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--ink-soft); justify-content:center}
+
+.choose-card{background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:18px 18px; margin-bottom:12px; cursor:pointer; transition:border-color .15s}
+.choose-card:hover{border-color:var(--accent)}
+.choose-card .cc-label{font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:3px}
+.choose-card .cc-range{font-size:13px; color:var(--ink-soft); font-weight:600}
+
+.zone-chip{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--ink-mid); font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; padding:5px 11px; border-radius:99px; margin-bottom:16px}
+.zone-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-dark)}
+body[data-mode="dark"] .zone-chip .dot{background:var(--accent)}
+
+.check-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px 22px; box-shadow:0 2px 12px rgba(13,27,42,.06)}
+.check-card .verb{font-size:12.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px}
+body[data-mode="dark"] .check-card .verb{color:var(--accent)}
+.check-card h2{font-size:1.35rem; line-height:1.3; margin-bottom:10px}
+.check-card .prompt{font-size:1rem; color:var(--ink-mid); margin-bottom:20px}
+.check-card .prompt strong{color:var(--ink)}
+.opts{display:flex; flex-direction:column; gap:10px; margin-bottom:4px}
+.opt{
+  display:flex; align-items:center; gap:12px; background:var(--tile); border:1.5px solid var(--line);
+  border-radius:12px; padding:14px 16px; cursor:pointer; font-size:15px; font-weight:600; color:var(--ink);
+  transition:border-color .15s, background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--line); flex:none; display:flex;align-items:center;justify-content:center; font-size:13px; font-weight:800; color:transparent}
+.opt.selected{border-color:var(--accent-dark)}
+body[data-mode="dark"] .opt.selected{border-color:var(--accent)}
+.opt.selected.safe{background:var(--safe-bg); border-color:var(--safe)}
+.opt.selected.safe .ic{border-color:var(--safe); color:var(--safe)}
+.opt.selected.flag{background:var(--flag-bg); border-color:var(--flag)}
+.opt.selected.flag .ic{border-color:var(--flag); color:var(--flag)}
+.change-hint{font-size:12.5px; color:var(--ink-soft); margin:10px 0 0}
+
+.reveal{margin-top:18px; border-radius:12px; padding:16px 18px; border-left:4px solid var(--accent-dark); background:var(--surface-2); display:none}
+body[data-mode="dark"] .reveal{border-left-color:var(--accent)}
+.reveal.show{display:block; animation:fade .3s ease}
+.reveal .rk{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:6px}
+body[data-mode="dark"] .reveal .rk{color:var(--accent)}
+.reveal.good{border-left-color:var(--safe); background:var(--safe-bg)}
+.reveal.good .rk{color:var(--safe)}
+.reveal.bad{border-left-color:var(--flag); background:var(--flag-bg)}
+.reveal.bad .rk{color:var(--flag)}
+.reveal p{margin:0 0 8px; font-size:14.5px; color:var(--ink-mid)}
+.reveal p:last-child{margin-bottom:0}
+.reveal .src{font-size:12.5px; color:var(--ink-soft); font-style:italic}
+
+.nav-row{display:flex; gap:10px; margin-top:22px}
+.nav-row .btn{flex:1}
+.nav-back{background:transparent; color:var(--ink-soft); border:none; font-size:13px; font-weight:600; cursor:pointer; padding:8px; margin-top:10px; width:100%; text-align:center}
+
+.result-head{text-align:center; margin-bottom:24px}
+.result-head .kicker{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft)}
+.result-head h1{font-size:1.8rem; margin:8px 0 4px}
+.result-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 26px}
+.rstat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 8px; text-align:center}
+.rstat .n{font-family:'Sora',sans-serif; font-size:1.9rem; font-weight:700}
+.rstat.total .n{color:var(--ink)}
+.rstat.safe .n{color:var(--safe)}
+.rstat.flag .n{color:var(--flag)}
+.rstat .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+
+.zone-bars{display:flex; flex-direction:column; gap:10px; margin-bottom:26px}
+.zbar-row{display:flex; align-items:center; gap:10px}
+.zbar-label{width:132px; flex:none; font-size:12.5px; font-weight:600; color:var(--ink-mid); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.zbar-track{flex:1; height:9px; background:var(--surface-2); border-radius:99px; overflow:hidden}
+.zbar-fill{height:100%; border-radius:99px; background:var(--safe)}
+.zbar-fill.partial{background:var(--flag)}
+.zbar-count{width:38px; flex:none; text-align:right; font-size:12.5px; font-weight:700; color:var(--ink-soft)}
+
+.section-h{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin:26px 0 12px}
+.finding{display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:none}
+.finding .fic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.finding.flag .fic{background:var(--flag-bg); color:var(--flag)}
+.finding.safe .fic{background:var(--safe-bg); color:var(--safe)}
+.finding .ft{font-weight:700; font-size:14.5px; margin-bottom:2px}
+.finding .fd{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+
+.quickwin{background:var(--surface); border:1.5px solid var(--accent-dark); border-radius:16px; padding:20px; margin:8px 0 26px}
+body[data-mode="dark"] .quickwin{border-color:var(--accent)}
+.quickwin .qk{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:8px}
+body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
+.quickwin h3{font-size:1.1rem; margin-bottom:8px}
+.quickwin p{font-size:14.5px; color:var(--ink-mid); margin:0}
+
+.bridge{background:linear-gradient(160deg,var(--navy),var(--navy-2)); color:#fff; border-radius:18px; padding:26px 22px; margin:10px 0 20px}
+.bridge .bk{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent)}
+.bridge h3{font-size:1.4rem; margin:8px 0 12px; line-height:1.3}
+.bridge p{font-size:14.5px; color:rgba(255,255,255,.82); margin:0 0 14px}
+.bridge .still{background:rgba(255,255,255,.07); border-radius:12px; padding:14px 16px; margin:14px 0}
+.bridge .still h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:rgba(255,255,255,.55); margin-bottom:8px}
+.bridge .still ul{margin:0; padding-left:18px; font-size:13.5px; color:rgba(255,255,255,.85)}
+.bridge .still li{margin-bottom:5px}
+.bridge .btn-primary{margin-top:6px}
+.bridge .note{font-size:11.5px; color:rgba(255,255,255,.45); margin-top:10px; text-align:center}
+
+.restart-row{text-align:center; margin-top:8px}
+.restart-row button{background:none; border:none; color:var(--ink-soft); font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer}
+
+.disclaimer{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:30px; padding-top:18px; border-top:1px solid var(--line); line-height:1.6}
+</style>
+</head>
+<body data-mode="light">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M6.8 20.5v-3.2a5.2 5.2 0 0 1 10.4 0v3.2"/></svg></span>
+    <div>
+      <div class="topbar-name">Safe<span>Life</span></div>
+      <div class="topbar-sub">by The Snag Tag &middot; Older Adult Safety Check</div>
+    </div>
+  </div>
+  <div class="topbar-tools">
+    <button class="tool-btn" id="modeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</div>
+
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label"><span id="progressText">Check 1</span><span id="progressPct">0%</span></div>
+</div>
+
+<main>
+
+  <section class="screen active" id="screen-hook">
+    <div class="hook">
+      <span class="hook-badge">🌿 For adults 65+, or their family</span>
+      <h1>Seven questions.<br>Would you know if something needed changing?</h1>
+      <p class="lede">Real checks, pulled from The Snag Tag's own SafeLife Active Seniors, Advanced Age and 90+ &amp; Longevity systems. No signup, no fear-mongering &mdash; just a fast, honest, respectful look at today.</p>
+      <div class="hook-facts">
+        <div class="hook-fact"><div class="n">7</div><div class="t">real checks</div></div>
+        <div class="hook-fact"><div class="n">~5</div><div class="t">minutes</div></div>
+        <div class="hook-fact"><div class="n">£0</div><div class="t">to start</div></div>
+      </div>
+      <button class="btn btn-primary" id="startBtn" type="button">Start the Check &rarr;</button>
+      <div class="hint-row">Free. No account. Your answers stay on this device.</div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-choose">
+    <div class="hook">
+      <h1 style="font-size:1.6rem">Which stage fits — you, or the person you're checking in on?</h1>
+      <p class="lede" style="margin-bottom:20px">This decides which real checks you'll see today — pick the one that fits.</p>
+      <div class="choose-card" data-key="activeseniors"><div class="cc-label">Active Seniors</div><div class="cc-range">65 to 79 years</div></div>
+      <div class="choose-card" data-key="advancedage"><div class="cc-label">Advanced Age</div><div class="cc-range">80 to 89 years</div></div>
+      <div class="choose-card" data-key="ninetyplus"><div class="cc-label">90+ and Longevity</div><div class="cc-range">90 years and beyond</div></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-check">
+    <span class="zone-chip"><span class="dot"></span><span id="chkZone">Zone</span></span>
+    <div class="check-card">
+      <div class="verb" id="chkVerb">Check</div>
+      <h2 id="chkTitle"></h2>
+      <p class="prompt" id="chkPrompt"></p>
+      <div class="opts" id="chkOpts"></div>
+      <p class="change-hint">Pick either one &mdash; you can change your answer any time before you move on.</p>
+      <div class="reveal" id="chkReveal">
+        <div class="rk" id="revealKicker">Here's what actually matters</div>
+        <p id="revealWhy"></p>
+        <p id="revealHow"></p>
+        <p class="src" id="revealSrc"></p>
+      </div>
+      <div class="nav-row" id="chkNavRow" style="display:none">
+        <button class="btn btn-primary" id="chkNextBtn" type="button">Next check &rarr;</button>
+      </div>
+    </div>
+    <button class="nav-back" id="chkBackBtn" type="button">&larr; back</button>
+  </section>
+
+  <section class="screen" id="screen-result">
+    <div class="result-head">
+      <div class="kicker">Your Older Adult Safety Check</div>
+      <h1 id="resultHeadline">Here's what you found</h1>
+    </div>
+
+    <div class="result-stats">
+      <div class="rstat total"><div class="n" id="statTotal">0</div><div class="t">checked today</div></div>
+      <div class="rstat safe"><div class="n" id="statSafe">0</div><div class="t">already sorted</div></div>
+      <div class="rstat flag"><div class="n" id="statFlag">0</div><div class="t">need attention</div></div>
+    </div>
+
+    <div class="zone-bars" id="zoneBars"></div>
+
+    <div class="section-h">What to check today</div>
+    <div id="findingsFlag"></div>
+
+    <div class="section-h">Already sorted</div>
+    <div id="findingsSafe"></div>
+
+    <div class="quickwin" id="quickwin">
+      <div class="qk">&#9889; Quick win &mdash; do this now, free</div>
+      <h3 id="qwTitle"></h3>
+      <p id="qwBody"></p>
+    </div>
+
+    <div class="bridge">
+      <div class="bk">The complete system</div>
+      <h3 id="bridgeHeadline">You found the gaps. Here's what closes them.</h3>
+      <p id="bridgeBody"></p>
+      <div class="still" id="bridgeStill">
+        <h4>Today's check opened part of the picture. Here's what's still closed:</h4>
+        <ul id="bridgeStillList"></ul>
+      </div>
+      <a class="btn btn-primary" id="proBtn" href="#" target="_blank" rel="noopener">Get the complete PRO system &rarr;</a>
+      <div class="note">One-time purchase. Works offline, on any device, no subscription.</div>
+      <button class="btn btn-ghost" id="saveResultsBtn" type="button" style="margin-top:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff">Not ready yet? Save my results instead &rarr;</button>
+      <div class="note">Downloads a copy of exactly what you found today, free, no email needed. Nothing here disappears &mdash; but nothing reminds you either, so keep it somewhere you'll see it.</div>
+    </div>
+
+    <div class="restart-row"><button id="restartBtn" type="button">&#8634; Start the check again</button></div>
+
+    <div class="disclaimer">This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional &mdash; not medical advice. Always use your own judgement and consult a doctor or qualified care professional for concerns specific to your situation.</div>
+  </section>
+
+</main>
+
+<script>
+const PRODUCTS = {
+  "activeseniors": {
+    "label": "Active Seniors",
+    "ageRange": "65 to 79 years",
+    "accent": "#E11D48",
+    "accentDark": "#BE123C",
+    "heroTitle": "Active Seniors Safety — 65 to 79 Years",
+    "gumroadUrl": "https://snagtag.gumroad.com/l/ActiveSeniors_PRO",
+    "checks": [
+      {
+        "zone": "Home Safety & Falls Prevention",
+        "verb": "Check Your Grab Bars",
+        "title": "Would Your Bathroom Grab Bars Actually Hold Your Weight?",
+        "prompt": "A grab bar that isn't screwed into a wall stud is a hazard disguised as a safety feature — <strong>a towel rail is never a substitute</strong>.",
+        "yes": "Properly installed",
+        "no": "Not sure / need to check",
+        "why": "The bathroom is the single most common room for a serious fall at home because wet, hard, unforgiving surfaces combine with the repeated need to lower and raise the body, and a grab bar rated to hold real body weight — not a towel rail or soap-dish mistaken for one — is one of the highest-value safety installations available.",
+        "how": "Have grab bars professionally fitted, screwed into wall studs or solid blocking rather than tile or plasterboard alone, positioned where you naturally reach when entering, standing in, and leaving the bath or shower, and beside the toilet for sitting and standing. Never substitute a towel rail, which is not designed to bear sudden body weight.",
+        "standard": "Grab bars rated to withstand a load of at least 1.3kN (roughly 130kg / 290 lb), fixed into studs or blocking rather than tile alone, positioned at a comfortable pull-up height of approximately 800–900mm (31–35 in) above the floor.",
+        "tip": "If you would not trust a fitting to hold your full weight in a sudden, hard pull, it is not a grab bar yet — have it properly assessed and fitted, not approximated.",
+        "src": "Source: SafeLife Active Seniors PRO, AS04 — Bathroom Grab Bar Installation and Load Rating"
+      },
+      {
+        "zone": "Home Safety & Falls Prevention",
+        "verb": "Practice Getting Up",
+        "title": "If You Fell Right Now, Do You Know How to Get Up Safely?",
+        "prompt": "Rushing straight back up after a fall — before checking for injury — can turn a minor fall into a serious one; <strong>a practiced technique changes the outcome</strong>.",
+        "yes": "I've practiced this",
+        "no": "Never practiced it",
+        "why": "The instinctive reaction after a fall is often embarrassment and a rush to get straight back up, but doing so without first checking for injury can turn a minor fall into a serious one, and knowing a safe, paced technique in advance — rather than improvising in the moment — measurably improves the outcome.",
+        "how": "Practise, while not injured, a safe way to get up: roll onto your side, move to hands and knees, crawl to a sturdy piece of furniture, and use it to bring one foot flat on the floor before rising slowly. After any real fall, pause first to check for pain, dizziness or injury before attempting to move, and use an alert pendant or phone to call for help if getting up does not feel safe.",
+        "standard": "A getting-up technique practised at least once while not injured; a clear personal rule to pause and check for injury before attempting to rise after any fall; an alert method within reach at all times as a fallback.",
+        "tip": "Practise the roll-to-hands-and-knees technique once this week, on a soft surface, while completely unhurt — a technique your body already knows is far more reliable than one improvised for the first time after a real fall.",
+        "src": "Source: SafeLife Active Seniors PRO, AS13 — Knowing How to Get Up Safely After a Fall"
+      },
+      {
+        "zone": "Health Management & Medication Safety",
+        "verb": "Learn the FAST Check",
+        "title": "Would You Recognize a Stroke in Time to Act?",
+        "prompt": "Waiting to see if a symptom passes can cost the exact minutes that matter most; <strong>face, arm, speech, time</strong> is the check worth knowing by heart.",
+        "yes": "I know the signs",
+        "no": "I'd need to look it up",
+        "why": "The instinct to \"wait and see\" grows stronger with age, partly from long experience of minor symptoms resolving on their own, but for genuine emergencies like stroke, faster recognition and treatment directly changes outcomes, and hesitation specifically because a symptom is assumed to be age-related can cost critical time.",
+        "how": "Learn a simple stroke-recognition check — face drooping on one side, arm weakness, slurred or strange speech — and treat any one of these as an emergency requiring an immediate call for emergency help, noting the time it started. Learn the common signs of a heart attack, including chest pressure, breathlessness, and pain spreading to the arm, jaw or back, which can also present more subtly than expected, and do not wait to see if a serious symptom passes on its own.",
+        "standard": "A stroke-recognition check (face, arm, speech, time) known and ready to use; any sudden face, arm or speech change treated as an emergency call, not a wait-and-see situation; common heart attack warning signs known in advance rather than looked up during an actual event.",
+        "tip": "Save the words \"face, arm, speech, time\" somewhere you will actually see them — in an emergency, a simple, memorised check is far more useful than trying to reason it out under stress.",
+        "src": "Source: SafeLife Active Seniors PRO, AS27 — Recognising Symptoms That Need Urgent Medical Attention"
+      },
+      {
+        "zone": "Financial Security & Scam Protection",
+        "verb": "Know the Warning Signs",
+        "title": "Could Someone You Trust Be Quietly Taking Advantage of You?",
+        "prompt": "Exploitation by someone known and trusted is more common than exploitation by strangers, and protecting your independence is <strong>never disloyal</strong>.",
+        "yes": "I stay alert to this",
+        "no": "Never thought about it",
+        "why": "Financial exploitation by someone known personally is significantly more common than scams by strangers, and it can be genuinely difficult to recognise or act on precisely because it involves a relationship built on trust — but protecting your own financial independence is not disloyal, and warning signs deserve calm, serious attention rather than being dismissed out of discomfort.",
+        "how": "Stay alert to warning signs such as unexplained withdrawals, sudden changes to a will or accounts you did not initiate, new \"friends\" who quickly become involved in your finances, or a growing reluctance to let you speak with other family or professionals alone. If something feels wrong, speak with an independent professional — a lawyer, doctor, or your bank — separately from the person involved, without needing to make a formal accusation first.",
+        "standard": "Any unexplained financial change discussed with an independent professional, separate from the person involved; regular, unpressured access maintained to your own bank, legal and medical contacts; at least one trusted outside contact who is not involved in your day-to-day finances.",
+        "tip": "Keep at least one financial or legal contact who is completely independent of your everyday helpers — having somewhere neutral to ask a quiet question is protective, whether or not anything is ever actually wrong.",
+        "src": "Source: SafeLife Active Seniors PRO, AS40 — Recognising Signs of Financial Exploitation by Someone You Know"
+      },
+      {
+        "zone": "Staying Active & Independent",
+        "verb": "Self-Check Your Driving",
+        "title": "Have You Honestly Checked In on Your Own Driving Lately?",
+        "prompt": "Vision, reaction time and comfort with tricky driving situations can change gradually enough to go unnoticed; <strong>an honest, private check-in keeps you confident, not judged</strong>.",
+        "yes": "Yes, I check in regularly",
+        "no": "Haven't done this",
+        "why": "Vision, reaction time and comfort with complex driving situations can all change gradually enough to go unnoticed day to day, and a regular, confidential self-check is a way to stay genuinely confident in your own driving — not a judgement on your capability, but the same kind of proactive self-check you would apply to any other skill that matters to your independence.",
+        "how": "Periodically and honestly ask yourself specific questions: has night driving started to feel more difficult, do you feel less comfortable in heavy traffic or complex junctions than you used to, has anyone close to you gently mentioned a concern? Keep vision and hearing checks current, since both directly affect driving safety. Treat any consistent \"yes\" as useful information, not a verdict.",
+        "standard": "A personal, honest driving self-check completed at least annually; current vision and hearing test results factored into that self-check; specific situations (night, complex junctions, heavy traffic) individually considered rather than judged only in general terms.",
+        "tip": "Ask yourself specifically about night driving, motorway merging, and busy junctions rather than \"am I still a good driver?\" — specific questions give far more useful answers than a general one.",
+        "src": "Source: SafeLife Active Seniors PRO, AS47 — Confidential Self-Assessment of Driving Fitness"
+      },
+      {
+        "zone": "Social Connection & Mental Wellbeing",
+        "verb": "Recognize the Signs",
+        "title": "Could Low Mood Be Something More Than 'Just Getting Older'?",
+        "prompt": "Depression in later life often shows up as fatigue or physical complaints rather than sadness, and <strong>it's a treatable condition, not an inevitable part of aging</strong>.",
+        "yes": "I know the signs",
+        "no": "Never considered this",
+        "why": "Depression in later life is significantly under-recognised and under-treated compared with other age groups, partly because it often presents as physical symptoms, fatigue, or a general loss of interest rather than the sadness people expect to see, and partly because both the person affected and those around them can mistake it for a normal, unavoidable part of getting older when it is, in fact, a genuine and treatable medical condition.",
+        "how": "Learn the recognised signs — persistent low mood, loss of interest in previously enjoyed activities, changes in sleep or appetite, unexplained fatigue, difficulty concentrating, feelings of worthlessness or hopelessness — and take any of these seriously if they last two weeks or more, in yourself or someone close to you. Speak to a doctor promptly rather than waiting for it to pass, and know that effective treatment is available. If you or someone you know expresses hopelessness or talks about not wanting to go on, treat it as urgent: contact a doctor, a crisis support line, or emergency services straight away.",
+        "standard": "Persistent low mood, loss of interest, or the warning signs above lasting two weeks or more discussed with a doctor promptly, rather than assumed to be a normal, unavoidable part of this life stage; any expression of hopelessness treated as an immediate reason to seek urgent professional help, with a crisis line saved in your cheat sheet.",
+        "tip": "If you would take two weeks of an unexplained physical symptom seriously enough to see a doctor, apply that same standard to two weeks of low mood, in yourself or someone you care about — it deserves exactly the same response.",
+        "src": "Source: SafeLife Active Seniors PRO, AS59 — Recognising Depression in Later Life — Often Under-Reported"
+      },
+      {
+        "zone": "Technology, Travel & Grandparenting Safety",
+        "verb": "Watch Kids Near Water",
+        "title": "When Grandchildren Visit, Is Someone Always Within Arm's Reach of the Water?",
+        "prompt": "A young child can drown silently in seconds — far less time than it takes to answer the phone — so <strong>arm's-reach supervision has to be constant, not assumed</strong>.",
+        "yes": "Always arm's reach",
+        "no": "Not always sure",
+        "why": "Young children can drown silently and quickly in a small amount of water, in far less time than it takes to answer a phone or step away \"just for a second,\" and this risk does not reduce because the supervising adult is experienced or has raised children of their own — it depends entirely on continuous, direct attention in the moment.",
+        "how": "Maintain arm's-reach supervision of any child near water at all times, with no distractions such as a phone call or conversation that pulls full attention away, even briefly. If supervision must be handed off, do so explicitly to another named adult, never leaving water supervision as an assumption.",
+        "standard": "Arm's-reach, distraction-free supervision maintained for any child near water at all times; supervision handoffs made explicitly to a specific adult, never left ambiguous; garden ponds or water features secured or drained when young children are expected.",
+        "tip": "If you must step away from a child in water even briefly, take the child with you or hand over supervision explicitly to someone else first — never assume \"just a few seconds\" is safe.",
+        "src": "Source: SafeLife Active Seniors PRO, AS81 — Water Safety Supervision When Grandchildren Are in Your Care"
+      }
+    ]
+  },
+  "advancedage": {
+    "label": "Advanced Age",
+    "ageRange": "80 to 89 years",
+    "accent": "#86198F",
+    "accentDark": "#701A75",
+    "heroTitle": "Advanced Age Safety — 80 to 89 Years",
+    "gumroadUrl": "https://snagtag.gumroad.com/l/AdvancedAge_PRO",
+    "checks": [
+      {
+        "zone": "Home Safety, Falls & Mobility",
+        "verb": "Plan for the 'Long Lie'",
+        "title": "If You Fell Right Now and Couldn't Get Up, Could You Reach Help?",
+        "prompt": "A prolonged wait on the floor after a fall carries real risks of its own; <strong>the biggest factor is whether help was actually within reach</strong>, not how serious the fall was.",
+        "yes": "Yes, help is within reach",
+        "no": "Not sure / not always",
+        "why": "A long lie carries real risks beyond the original fall itself, including pressure injuries, dehydration and cold exposure, and the single biggest factor in how long a long lie lasts is whether a way to summon help was actually within reach — not how serious the original fall was.",
+        "how": "Keep a charged phone, alert pendant or fall-detection device on your person or within arm's reach at all times, not just stored in another room. Agree a check-in routine with a trusted contact so an unusual silence is noticed within hours, not days. If you do fall and cannot get up, try to reach something warm to pull over yourself, move to attract attention if possible, and stay as comfortable as you can while waiting for help.",
+        "standard": "A way to summon help worn or within arm's reach at all times, including at night and in the bathroom; a check-in routine agreed with at least one trusted contact; response time of any alert pendant tested monthly.",
+        "tip": "The test is simple: right now, without standing up, could you summon help? If the honest answer is no, that is today's highest-value fix, not a someday one.",
+        "src": "Source: SafeLife Advanced Age PRO, AA13 — The \"Long Lie\" — Planning for If You Cannot Get Up"
+      },
+      {
+        "zone": "Health, Medication & Cognitive Wellbeing",
+        "verb": "Ask About Fall Risk",
+        "title": "Have You Asked Your Pharmacist Which of Your Medicines Raise Your Fall Risk?",
+        "prompt": "Sedatives, some blood pressure medicines and combinations of drugs are specifically linked to falls; <strong>it's a distinct question worth asking by name</strong>.",
+        "yes": "Yes, I've asked",
+        "no": "Not yet",
+        "why": "Several commonly prescribed medication classes — including sedatives, some sleep aids, certain blood pressure medicines, and combinations of multiple medications together — are specifically associated with increased fall risk, a distinct question from a general \"is this medicine safe\" review and one worth asking about explicitly.",
+        "how": "Ask your pharmacist or doctor directly: \"Does anything on my list affect my balance, blood pressure or alertness enough to increase my fall risk?\" Ask specifically about timing, since some fall-risk effects are strongest shortly after a dose or when standing up quickly, and ask whether a lower dose, a different timing, or an alternative medication could reduce that risk without compromising treatment.",
+        "standard": "Complete medication list specifically reviewed for fall-risk-associated medicines at least annually; timing of higher-risk medications discussed explicitly; any dose or timing adjustment agreed with a prescriber, never made independently.",
+        "tip": "Ask specifically about fall risk by name at your next medication review — it is a distinct, well-recognised question that prompts a more targeted answer than a general \"is everything okay\" check.",
+        "src": "Source: SafeLife Advanced Age PRO, AA16 — Medicine Classes Linked to Fall Risk — Ask Your Pharmacist to Flag Them"
+      },
+      {
+        "zone": "Health, Medication & Cognitive Wellbeing",
+        "verb": "Treat Sudden Confusion Urgently",
+        "title": "Would You Treat Sudden Confusion as a Medical Emergency, Not Just 'Aging'?",
+        "prompt": "Confusion that appears suddenly, over hours or days, is usually caused by something treatable — like an infection or dehydration — <strong>not a permanent decline to accept</strong>.",
+        "yes": "Yes, I'd call a doctor",
+        "no": "I might wait and see",
+        "why": "Sudden, rapid-onset confusion is medically distinct from the gradual changes sometimes associated with aging, and is frequently caused by a specific, treatable trigger — an infection such as a urinary tract infection, dehydration, a medication reaction, or low blood oxygen or sugar — that resolves once the underlying cause is treated; treating it as something to investigate promptly, rather than an inevitable decline to accept, is both medically accurate and far more hopeful.",
+        "how": "Treat any sudden confusion, disorientation or personality change that develops over hours or days — rather than gradually over months or years — as a reason for prompt medical assessment, not a wait-and-see situation. Tell the treating doctor specifically that the change was sudden, including roughly when it started, since that timing detail is one of the most useful pieces of information for identifying a treatable cause.",
+        "standard": "Any confusion with a sudden onset (hours to days) assessed by a doctor promptly, not assumed to be permanent or age-related; the specific timing of onset reported clearly, since gradual versus sudden onset meaningfully changes the likely cause.",
+        "tip": "If sudden confusion ever appears in yourself or someone you know, the single most useful sentence to say to a doctor is simply \"this started suddenly\" — it points the investigation in the right direction immediately.",
+        "src": "Source: SafeLife Advanced Age PRO, AA24 — Sudden Confusion Is Always a Medical Signal, Not \"Just Aging\""
+      },
+      {
+        "zone": "Financial & Legal Safeguarding",
+        "verb": "Spot Undue Influence",
+        "title": "Could Someone Be Quietly Pressuring You on Legal or Financial Decisions?",
+        "prompt": "Undue influence rarely looks dramatic — it builds through control over information and pressure to sign quickly; <strong>ordinary help never resists your independent access to advisors</strong>.",
+        "yes": "I know the warning signs",
+        "no": "Never thought about it",
+        "why": "Undue influence is specifically difficult to recognise because it rarely looks dramatic — it typically develops slowly through increasing control over information, isolation from other trusted advisors, and subtle pressure — and clearly distinguishing it from ordinary, welcome family help is an important, protective skill.",
+        "how": "Notice warning signs such as being discouraged from speaking to your lawyer, doctor or other family members alone, being rushed or pressured around signing something, or feeling that saying no would cause real conflict. Ordinary help respects your independent access to advisors and your right to change your mind; undue influence resists both. If something feels wrong, raise it independently with a lawyer, doctor or bank, separately from the person involved.",
+        "standard": "Independent access to your own lawyer, doctor and financial advisors maintained at all times; any pressure to sign, transfer money or exclude other advisors treated as a specific warning sign worth raising independently.",
+        "tip": "A simple, protective personal rule: never sign anything significant on the same day it is first presented to you — genuine, non-pressured requests can always wait for independent advice.",
+        "src": "Source: SafeLife Advanced Age PRO, AA33 — Recognising Undue Influence in Legal and Financial Decisions"
+      },
+      {
+        "zone": "Living Safely — Independence & Support",
+        "verb": "Set Up Emergency Access",
+        "title": "Could Emergency Responders Actually Get to You If You Couldn't Reach the Door?",
+        "prompt": "Responders arriving to a locked door with no way in lose critical minutes; <strong>a key-safe or trusted neighbour removes that exact delay</strong>.",
+        "yes": "Yes, access is arranged",
+        "no": "Not arranged yet",
+        "why": "Emergency responders arriving to a locked door with no way in lose valuable time at exactly the moment speed matters most, and a simple, secure emergency access plan removes that specific, avoidable delay.",
+        "how": "Consider a secure key-safe box fitted near the entrance, with the code shared only with emergency services, your alert-pendant provider and trusted contacts, not written visibly nearby. Alternatively, give a spare key to a trusted neighbour or nearby family member who could respond quickly. Confirm your address and any access instructions are correctly registered with your alert-pendant or monitoring provider if you use one.",
+        "standard": "A secure emergency entry method in place — key-safe, trusted neighbour, or equivalent; access code or key not stored visibly near the entrance; address and access details confirmed as correct with any monitoring provider.",
+        "tip": "If you use an alert pendant, check today that its provider has your current, correct address and access instructions on file — an outdated record undermines the entire system.",
+        "src": "Source: SafeLife Advanced Age PRO, AA50 — Emergency Access — Letting Responders Reach You"
+      },
+      {
+        "zone": "Social Connection, Grief & Emotional Wellbeing",
+        "verb": "Check In on Isolation",
+        "title": "When Did You Last Have a Real Conversation With Someone?",
+        "prompt": "Severe, sustained isolation carries real health risks of its own; <strong>recognizing it as a priority to address, not an inevitable part of later life, is the first step</strong>.",
+        "yes": "Regular contact, weekly+",
+        "no": "Contact has dropped off",
+        "why": "Severe, sustained isolation carries measurable health risks comparable to other major, well-established risk factors, and is not simply an unfortunate but low-priority circumstance — recognising it as a serious, actionable health issue, rather than an inevitable feature of later life, is the first step to addressing it.",
+        "how": "Honestly assess your own regular social contact, or that of someone you are checking in on: is there meaningful contact with another person at least weekly, ideally more often? If contact has dropped close to zero for an extended period, treat that specifically as a priority to address, through a doctor, community outreach or social service, a faith or community group, or a trusted family member, not something to wait out.",
+        "standard": "Regular social contact honestly assessed at least periodically; a pattern of little or no meaningful contact for an extended period treated as a priority to address through a specific, active step, not left unaddressed; any feelings of hopelessness alongside isolation treated as an immediate reason to seek urgent professional help, with a crisis line saved in your cheat sheet.",
+        "tip": "If you cannot remember the last time you had a real conversation with someone, treat that specific realisation as a direct prompt to reach out today, even with a single phone call.",
+        "src": "Source: SafeLife Advanced Age PRO, AA68 — Recognising When Isolation Has Become Severe"
+      },
+      {
+        "zone": "Advance Care Planning & Family Communication",
+        "verb": "Talk Before a Crisis",
+        "title": "Have You Actually Talked With Your Family About Your Care Wishes — Out Loud?",
+        "prompt": "A written document alone is often not enough; <strong>family who have heard your wishes discussed directly can act on them with far more confidence and far less conflict</strong>.",
+        "yes": "Yes, we've talked",
+        "no": "Only written down, not discussed",
+        "why": "A written document is necessary but often not sufficient on its own — family members who have actually heard your wishes discussed directly, and had the chance to ask questions, are able to act on them with far more confidence and far less guilt or conflict than family relying on a document alone, especially in an emotionally difficult moment.",
+        "how": "Have a direct, calm conversation with your close family about your care wishes, ideally when everyone is together rather than only one-to-one, so everyone hears the same thing at the same time. Revisit the conversation periodically, invite questions, and make clear that this conversation is about your own choices being respected, not a difficult topic to avoid.",
+        "standard": "Care wishes discussed directly and verbally with close family, not only documented in writing; the conversation revisited periodically rather than held only once.",
+        "tip": "Choose a calm, ordinary moment for this conversation rather than waiting for a dedicated \"serious talk\" — it often goes more naturally woven into an existing family gathering than as its own separate event.",
+        "src": "Source: SafeLife Advanced Age PRO, AA73 — Talking to Your Family About Your Wishes — Before a Crisis, Not During One"
+      }
+    ]
+  },
+  "ninetyplus": {
+    "label": "90+ and Longevity",
+    "ageRange": "90 years and beyond",
+    "accent": "#78716C",
+    "accentDark": "#57534E",
+    "heroTitle": "90+ and Longevity Safety — 90 Years and Beyond",
+    "gumroadUrl": "https://snagtag.gumroad.com/l/NinetyPlusLongevity_PRO",
+    "checks": [
+      {
+        "zone": "Daily Safety, Mobility & Skin Care",
+        "verb": "Reassess After Illness",
+        "title": "Has a Recent Illness or New Medicine Quietly Changed Your Fall Risk?",
+        "prompt": "Fall risk can shift within days after an infection, hospital stay or new medication; <strong>\"fine last year\" can miss a real, current change</strong>.",
+        "yes": "Yes, we reassess each time",
+        "no": "We only check annually",
+        "why": "At this stage, fall risk can genuinely change within days — a minor infection, a new medication, or a few days of reduced activity can measurably affect balance and strength, and a fall risk understood as \"fine last year\" can miss a real, current change.",
+        "how": "Treat any recent illness, hospital stay, new medication, or noticeable change in energy or steadiness as a specific prompt to reassess fall risk, rather than waiting for a scheduled review. Ask a doctor or physiotherapist for a prompt reassessment after any of these events, not only at an annual check.",
+        "standard": "Fall-risk reassessment triggered specifically by any illness, hospital stay, new medication or noticeable change in steadiness — not only reviewed on an annual schedule.",
+        "tip": "Make \"any hospital stay or new medicine = fall-risk recheck\" an automatic household rule, not a judgement call made in the moment.",
+        "src": "Source: SafeLife 90+ and Longevity PRO, NL01 — Falls Risk Can Change Quickly — Reassess, Don't Assume"
+      },
+      {
+        "zone": "Daily Safety, Mobility & Skin Care",
+        "verb": "Secure the Bathroom",
+        "title": "Is Bath Time Set Up With Wall-Fixed Grab Bars and a Checked Water Temperature?",
+        "prompt": "The bathroom combines water, hard surfaces and reduced grip; <strong>proper equipment and a checked temperature address both fall and scald risk together</strong>.",
+        "yes": "Yes, all set up",
+        "no": "Needs setting up",
+        "why": "The bathroom combines water, hard surfaces and reduced clothing-and-footwear grip, making it one of the highest-risk rooms for a serious fall, while scalding risk also rises if temperature sensation has reduced — proper equipment and a checked temperature address both risks together.",
+        "how": "Install securely wall-fixed grab bars near the bath or shower and toilet, use a shower or bath seat and non-slip mat, and always check water temperature with a hand or thermometer before entry — 37–38°C (98.6–100.4°F) is a safe washing temperature. Never leave someone with significant balance or cognitive support needs alone in the bath or shower.",
+        "standard": "Wall-fixed (not suction-only) grab bars installed near bath/shower and toilet; non-slip mat in place; water temperature checked at 37–38°C (98.6–100.4°F) before every wash; supervision provided where balance or cognitive support needs are significant.",
+        "tip": "A simple bath thermometer left permanently in the bathroom removes any guesswork about water temperature, every single time.",
+        "src": "Source: SafeLife 90+ and Longevity PRO, NL08 — Assisted Bathing and Showering — Temperature, Support and Non-Slip Safety"
+      },
+      {
+        "zone": "Nutrition, Hydration & Medication Administration",
+        "verb": "Offer Fluids on Schedule",
+        "title": "Are Drinks Offered on a Schedule, Rather Than Waiting to Feel Thirsty?",
+        "prompt": "Thirst sensation genuinely weakens with age, so someone can already be dehydrated before feeling thirsty at all; <strong>a fixed offering schedule closes that gap</strong>.",
+        "yes": "Yes, on a schedule",
+        "no": "Only when asked",
+        "why": "Reduced thirst sensation is a well-recognised, normal physical change at this stage, meaning a person can already be meaningfully dehydrated before they ever feel thirsty, and dehydration itself can cause confusion, dizziness, falls and worsening of other health conditions.",
+        "how": "Offer fluids on a regular schedule through the day — with meals, medications and at set points in between — rather than waiting to be asked for a drink or waiting for thirst to appear. Keep a drink within easy reach at all times, and note that tea, coffee, soup and water-rich foods all count toward daily intake.",
+        "standard": "Fluids offered on a fixed schedule through the day rather than only on request; a drink kept within easy reach at all times; roughly 1.5–2L (6–8 cups) of total daily fluid unless a doctor has advised a different target.",
+        "tip": "\"Would you like a drink?\" asked at the same few points every day — with each meal and medication round — becomes a reliable habit that doesn't depend on remembering.",
+        "src": "Source: SafeLife 90+ and Longevity PRO, NL15 — Dehydration — Why Thirst Alone Isn't a Reliable Signal"
+      },
+      {
+        "zone": "Nutrition, Hydration & Medication Administration",
+        "verb": "Check Doses Against the List",
+        "title": "Is Every Dose Checked Against a Written List — Not Given From Memory?",
+        "prompt": "Medication error is common and preventable, especially with multiple caregivers involved; <strong>a written-list check at the moment of giving each dose closes most of these errors</strong>.",
+        "yes": "Always checked against list",
+        "no": "Often from memory",
+        "why": "Medication error is a well-documented, common and preventable risk at this stage, particularly where multiple medications, multiple caregivers, or memory changes are involved, and a simple written-list check at the point of giving each dose closes the great majority of these errors.",
+        "how": "Keep a current, clearly written medication list — name, dose, time, and what it's for — and physically check each dose against it at the time it is given, whether self-administered or given by a caregiver. Update the list immediately after any change from a doctor or pharmacist, and never rely on memory alone, however familiar the routine feels.",
+        "standard": "A current written medication list checked at the time of every dose; the list updated immediately after any prescription change; no medication given or taken from memory alone.",
+        "tip": "Use a simple chart or app where each dose is ticked off the moment it's given — the instant checkmark is what actually prevents a double dose, not good intentions alone.",
+        "src": "Source: SafeLife 90+ and Longevity PRO, NL19 — Medication Administration — Checking Every Dose Against a Written List"
+      },
+      {
+        "zone": "Caregiver Support & Elder Safeguarding",
+        "verb": "Watch for Warning Signs",
+        "title": "Do You Know the Warning Signs of Neglect or Abuse — And Would You Act on Them?",
+        "prompt": "Neglect or abuse can come from a caregiver under strain, a stranger, a family member, or self-neglect; <strong>early recognition, without assuming the worst of anyone, is what allows help to be found</strong>.",
+        "yes": "Yes, I watch for these",
+        "no": "I'm not sure what to look for",
+        "why": "Neglect and abuse at this stage are recognised, documented risks that can come from a range of sources — a caregiver under unsupported strain, a stranger, a family member, or a genuine decline in someone's own ability to self-care — and early recognition, without assuming the worst of anyone, is what allows help to be found before harm becomes serious.",
+        "how": "Know the general warning signs: unexplained injuries or a pattern of injuries, sudden withdrawal or fearfulness, poor hygiene or an unsafe living environment that's new or worsening, unusual financial activity or missing belongings, or a caregiver who consistently prevents private conversations or visits. Take any combination of these seriously as a reason to look closer and ask questions calmly, rather than dismissing them or assuming there must be an innocent explanation without checking.",
+        "standard": "General warning signs of neglect or abuse actively known and watched for; any specific combination of signs treated as a genuine reason for a calm, direct follow-up conversation or professional consultation, not dismissed by assumption.",
+        "tip": "Trust a pattern over a single incident, and know that asking a gentle, direct question is never an overreaction — it either brings reassurance or surfaces a genuine concern worth following up.",
+        "src": "Source: SafeLife 90+ and Longevity PRO, NL33 — Recognising the Signs of Neglect or Abuse"
+      },
+      {
+        "zone": "Health Monitoring & Care Transitions",
+        "verb": "Report Sudden Changes",
+        "title": "Would a Sudden Change Prompt a Call to the Doctor, Rather Than a 'Wait and See'?",
+        "prompt": "A change over days rather than months is very often a treatable cause — infection, dehydration, or a medication effect; <strong>\"just aging\" can delay a straightforward treatment</strong>.",
+        "yes": "Yes, I'd call promptly",
+        "no": "I'd probably wait and see",
+        "why": "A change that happens suddenly, over days rather than gradually over months or years, is very often a sign of a specific, treatable cause — infection, dehydration, medication effect, or another acute issue — and treating it as \"just aging\" can delay a straightforward treatment.",
+        "how": "Treat any sudden change in alertness, mobility, continence, appetite or mood that develops over hours or days as a prompt to contact a doctor promptly, rather than watching and waiting to see if it passes. Describe the change specifically in terms of what is different from usual and how quickly it appeared, since that timeline detail helps a doctor assess it accurately.",
+        "standard": "Any sudden change developing over days rather than months reported to a doctor promptly, with a clear description of what changed and how quickly; \"watch and wait\" not used as a default response to a sudden change.",
+        "tip": "Ask yourself specifically \"is this how they were a week ago?\" — a clear \"no\" is the simplest, most reliable trigger for a prompt call to a doctor.",
+        "src": "Source: SafeLife 90+ and Longevity PRO, NL43 — Sudden Changes Are a Medical Signal, Not Normal Aging"
+      },
+      {
+        "zone": "Comfort, Dignity & Emotional Wellbeing",
+        "verb": "Recognize Emotional Distress",
+        "title": "Is Persistent Low Mood Being Treated as a Real, Treatable Concern — Not Just 'Part of Aging'?",
+        "prompt": "Depression at this stage is genuine and treatable, not an inevitable feature of growing older; <strong>raising it with a doctor can open the door to real support</strong>.",
+        "yes": "Yes, I'd raise it with a doctor",
+        "no": "I'd assume it's just aging",
+        "why": "Depression at this stage is a genuine, common and treatable health condition, not an inevitable feature of growing older, and both under-recognition and the mistaken belief that \"there's nothing to be done\" prevent people from receiving support that can make a real, meaningful difference.",
+        "how": "Watch for persistent low mood, loss of interest in previously valued activities, social withdrawal, changes in sleep or appetite, or increased physical complaints without a clear cause, lasting more than a couple of weeks, and treat this as a reason to see a doctor specifically about emotional wellbeing rather than accepting it as unavoidable. Take any expression of hopelessness seriously and immediately, and contact a doctor or a crisis support line without delay — support and treatment genuinely help.",
+        "standard": "Persistent low mood or loss of interest lasting more than two weeks discussed directly with a doctor as a specific, treatable concern; any expression of hopelessness treated as an immediate reason to seek help, with a crisis or mental-health support line saved in the cheat sheet in this app.",
+        "tip": "Save a crisis or mental-health support line in the cheat sheet in this app before it's ever needed — having it ready removes one barrier to reaching out quickly in a difficult moment.",
+        "src": "Source: SafeLife 90+ and Longevity PRO, NL59 — Recognising Depression or Emotional Distress — Not \"Just Part of Aging\""
+      }
+    ]
+  }
+};
+const BRIDGE_STILL = {
+  "activeseniors": [
+    "<strong>Staying Active &amp; Independent</strong> beyond driving — travel safety, exercise adaptations and hobbies.",
+    "Plus 77 more checks across all zones — pension/scam protection, home modifications and more."
+  ],
+  "advancedage": [
+    "<strong>Home Safety &amp; Mobility</strong> beyond the long lie — stair safety, lighting and daily movement.",
+    "Plus 77 more checks across all zones — hospital-to-home transitions, care coordination and more."
+  ],
+  "ninetyplus": [
+    "<strong>Daily Safety &amp; Mobility</strong> beyond bathing — mobility aids, skin integrity checks and safe transfers.",
+    "Plus 77 more checks across all zones — advanced care planning, palliative comfort and more."
+  ]
+};
+const BEHAVIOUR_FIRST = {
+  "activeseniors": [
+    0,
+    1,
+    2,
+    5
+  ],
+  "advancedage": [
+    0,
+    1,
+    2,
+    5
+  ],
+  "ninetyplus": [
+    1,
+    2,
+    4,
+    6
+  ]
+};
+
+const STORE_KEY = 'snagtag-older-adult-safety-check';
+let state = { idx:0, answers:[], started:false, product:null };
+let CHECKS = [];
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.answers)) state = s; }
+  }catch(e){}
+  if(state.product && PRODUCTS[state.product]) CHECKS = PRODUCTS[state.product].checks;
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function hexToRgbStr(hex){
+  hex = hex.replace('#','');
+  const r = parseInt(hex.substring(0,2),16), g = parseInt(hex.substring(2,4),16), b = parseInt(hex.substring(4,6),16);
+  return r+','+g+','+b;
+}
+function applyProductTheme(key){
+  const p = PRODUCTS[key];
+  document.documentElement.style.setProperty('--accent', p.accent);
+  document.documentElement.style.setProperty('--accent-dark', p.accentDark);
+  document.documentElement.style.setProperty('--accent-rgb', hexToRgbStr(p.accent));
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('progressWrap').style.display = (id==='screen-check') ? 'block' : 'none';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+document.querySelectorAll('.choose-card').forEach(card=>{
+  card.addEventListener('click', ()=>{
+    const key = card.getAttribute('data-key');
+    state = { idx:0, answers:[], started:true, product:key };
+    CHECKS = PRODUCTS[key].checks;
+    applyProductTheme(key);
+    saveState();
+    renderCheck(); show('screen-check');
+  });
+});
+
+function renderCheck(){
+  const i = state.idx;
+  const c = CHECKS[i];
+  document.getElementById('chkZone').textContent = c.zone;
+  document.getElementById('chkVerb').textContent = c.verb;
+  document.getElementById('chkTitle').textContent = c.title;
+  document.getElementById('chkPrompt').innerHTML = c.prompt;
+  document.getElementById('progressText').textContent = 'Check ' + (i+1) + ' of ' + CHECKS.length;
+  document.getElementById('progressPct').textContent = Math.round(((i)/CHECKS.length)*100) + '%';
+  document.getElementById('progressFill').style.width = ((i)/CHECKS.length*100) + '%';
+
+  const opts = document.getElementById('chkOpts');
+  opts.innerHTML = '';
+  const answered = state.answers[i] !== undefined && state.answers[i] !== null;
+
+  [['yes', c.yes, true], ['no', c.no, false]].forEach(([key,label,isSafe])=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    const isSelected = answered && state.answers[i] === isSafe;
+    div.innerHTML = '<span class="ic">'+(isSelected ? '\u2713' : '')+'</span><span>'+label+'</span>';
+    if(isSelected) div.classList.add('selected', isSafe ? 'safe':'flag');
+    div.addEventListener('click', ()=>{
+      state.answers[i] = isSafe;
+      saveState();
+      renderCheck();
+      applyReveal(c, isSafe);
+      document.getElementById('chkNavRow').style.display = 'flex';
+      document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results \u2192' : 'Next check \u2192';
+    });
+    opts.appendChild(div);
+  });
+
+  const rv = document.getElementById('chkReveal');
+  if(answered){
+    applyReveal(c, state.answers[i]);
+    document.getElementById('chkNavRow').style.display = 'flex';
+    document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results \u2192' : 'Next check \u2192';
+  } else {
+    rv.classList.remove('show');
+    document.getElementById('chkNavRow').style.display = 'none';
+  }
+  document.getElementById('chkBackBtn').style.visibility = (i===0) ? 'hidden' : 'visible';
+}
+
+function applyReveal(c, isSafe){
+  const rv = document.getElementById('chkReveal');
+  rv.classList.add('show');
+  rv.classList.toggle('good', !!isSafe);
+  rv.classList.toggle('bad', !isSafe);
+  const kicker = document.getElementById('revealKicker');
+  const line1 = document.getElementById('revealWhy');
+  const line2 = document.getElementById('revealHow');
+  if(isSafe){
+    kicker.textContent = '\u2713 Good \u2014 that\'s sorted';
+    line1.textContent = 'That matches the standard: ' + c.standard;
+    line2.textContent = c.tip;
+  } else {
+    kicker.textContent = '\u26A0 Worth fixing \u2014 here\'s why';
+    line1.textContent = c.why;
+    line2.textContent = c.how;
+  }
+  document.getElementById('revealSrc').textContent = c.src;
+}
+
+document.getElementById('chkNextBtn').addEventListener('click', ()=>{
+  if(state.idx < CHECKS.length-1){
+    state.idx++; saveState(); renderCheck(); show('screen-check');
+  } else {
+    document.getElementById('progressFill').style.width = '100%';
+    renderResult(); show('screen-result');
+  }
+});
+document.getElementById('chkBackBtn').addEventListener('click', ()=>{
+  if(state.idx>0){ state.idx--; saveState(); renderCheck(); show('screen-check'); }
+});
+
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  state = { idx:0, answers:[], started:true, product:null }; saveState();
+  show('screen-choose');
+});
+document.getElementById('restartBtn').addEventListener('click', ()=>{
+  state = { idx:0, answers:[], started:true, product:null }; saveState();
+  show('screen-choose');
+});
+
+document.getElementById('saveResultsBtn').addEventListener('click', ()=>{
+  const p = PRODUCTS[state.product];
+  const safeItems = CHECKS.filter((c,i)=>state.answers[i]===true);
+  const flagItems = CHECKS.filter((c,i)=>state.answers[i]===false);
+  const dateStr = new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});
+  const rowsFlag = flagItems.map(c=>'<div class="row flag"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.how+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing flagged &mdash; every check today was already sorted.</p>';
+  const rowsSafe = safeItems.map(c=>'<div class="row safe"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.tip+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing marked sorted yet.</p>';
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>My Results \u2014 '+dateStr+'</title>'
+    + '<style>body{font-family:-apple-system,Inter,sans-serif;background:#F9F6F0;color:#0D1B2A;max-width:640px;margin:0 auto;padding:32px 20px;line-height:1.6}'
+    + 'h1{font-family:Sora,sans-serif;font-size:1.5rem;margin:0 0 4px}p.sub{color:#6B7A8D;margin:0 0 26px;font-size:14px}'
+    + 'h2{font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#6B7A8D;margin:26px 0 10px}'
+    + '.row{border-left:4px solid '+p.accent+';background:#fff;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px}'
+    + '.row.safe{border-left-color:#15803D}.row.flag{border-left-color:#B45309}'
+    + '.row strong{display:block;font-size:14.5px;margin-bottom:3px}.row span{font-size:13.5px;color:#3A4A5C}'
+    + '.cta{display:inline-block;margin-top:22px;background:linear-gradient(135deg,'+p.accent+','+p.accentDark+');color:#fff;font-weight:700;padding:13px 20px;border-radius:10px;text-decoration:none}'
+    + 'footer{margin-top:30px;padding-top:16px;border-top:1px solid #EDE6D6;font-size:11.5px;color:#8194A7}</style></head><body>'
+    + '<h1>My ' + p.label + ' Safety Check</h1><p class="sub">Saved '+dateStr+' &middot; SafeLife by The Snag Tag</p>'
+    + '<h2>Check today</h2>' + rowsFlag
+    + '<h2>Already sorted</h2>' + rowsSafe
+    + '<a class="cta" href="'+p.gumroadUrl+'" target="_blank" rel="noopener">Get SafeLife '+p.label+' PRO &rarr;</a>'
+    + '<footer>This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional &mdash; not medical advice. Saved locally to your device; nothing was sent anywhere.</footer>'
+    + '</body></html>';
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'older-adult-safety-check-' + state.product + '-results.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+});
+
+function renderResult(){
+  const p = PRODUCTS[state.product];
+  const total = CHECKS.length;
+  const safeCount = state.answers.filter(a=>a===true).length;
+  const flagCount = state.answers.filter(a=>a===false).length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSafe').textContent = safeCount;
+  document.getElementById('statFlag').textContent = flagCount;
+
+  document.getElementById('resultHeadline').textContent =
+    flagCount === 0 ? total + ' for ' + total + ' \u2014 genuinely well done' :
+    flagCount <= 2 ? 'Close. A couple of things to sort today' :
+    'You just found real gaps';
+
+  const zones = {};
+  CHECKS.forEach((c,i)=>{
+    if(!zones[c.zone]) zones[c.zone] = {safe:0,total:0};
+    zones[c.zone].total++;
+    if(state.answers[i]===true) zones[c.zone].safe++;
+  });
+  const zb = document.getElementById('zoneBars');
+  zb.innerHTML = '';
+  Object.keys(zones).forEach(z=>{
+    const d = zones[z];
+    const pct = Math.round((d.safe/d.total)*100);
+    const row = document.createElement('div');
+    row.className = 'zbar-row';
+    row.innerHTML = '<div class="zbar-label">'+z+'</div><div class="zbar-track"><div class="zbar-fill'+(pct<100?' partial':'')+'" style="width:'+pct+'%"></div></div><div class="zbar-count">'+d.safe+'/'+d.total+'</div>';
+    zb.appendChild(row);
+  });
+
+  const flagWrap = document.getElementById('findingsFlag');
+  const safeWrap = document.getElementById('findingsSafe');
+  flagWrap.innerHTML = ''; safeWrap.innerHTML = '';
+  if(flagCount===0){
+    flagWrap.innerHTML = '<p style="font-size:14px;color:var(--ink-soft)">Nothing flagged today &mdash; see the sorted list below.</p>';
+  }
+  CHECKS.forEach((c,i)=>{
+    const isSafe = state.answers[i]===true;
+    const div = document.createElement('div');
+    div.className = 'finding ' + (isSafe?'safe':'flag');
+    div.innerHTML = '<div class="fic">'+(isSafe?'\u2713':'!')+'</div><div><div class="ft">'+c.title.replace(/\?$/,'')+'</div><div class="fd">'+(isSafe? 'Sorted \u2014 keep it that way.' : c.how)+'</div></div>';
+    (isSafe ? safeWrap : flagWrap).appendChild(div);
+  });
+
+  const behaviourFirst = BEHAVIOUR_FIRST[state.product] || [];
+  let qwIndex = behaviourFirst.find(i => state.answers[i]===false);
+  if(qwIndex === undefined) qwIndex = CHECKS.findIndex((c,i)=>state.answers[i]===false);
+  if(qwIndex === undefined || qwIndex === -1) qwIndex = 0;
+  const qw = CHECKS[qwIndex];
+  document.getElementById('qwTitle').textContent = qw.title.replace(/\?$/,'');
+  document.getElementById('qwBody').textContent = qw.how;
+
+  const bridgeBody = flagCount === 0
+    ? 'You\'re sorted on all ' + total + ' of today\'s highest-stakes checks for the ' + p.label + ' stage. SafeLife ' + p.label + ' PRO covers many more checks across every zone \u2014 the quieter risks that don\'t announce themselves until something goes wrong.'
+    : 'Today\'s check found ' + flagCount + ' of the highest-stakes gaps for the ' + p.label + ' stage \u2014 the ones that cause real harm, not the small stuff. SafeLife ' + p.label + ' PRO is the complete system built to close every gap like these, not just the ones you saw today.';
+  document.getElementById('bridgeBody').textContent = bridgeBody;
+
+  const stillItems = BRIDGE_STILL[state.product] || [];
+  document.getElementById('bridgeStillList').innerHTML = stillItems.map(li=>'<li>'+li+'</li>').join('');
+
+  document.getElementById('proBtn').href = p.gumroadUrl;
+  document.getElementById('proBtn').textContent = 'Get SafeLife ' + p.label + ' PRO \u2192';
+}
+
+function applyMode(m){
+  document.body.setAttribute('data-mode', m);
+  document.getElementById('modeToggle').textContent = m==='dark' ? '\u2600\uFE0F' : '\uD83C\uDF19';
+  try{ localStorage.setItem(STORE_KEY+'-mode', m); }catch(e){}
+}
+document.getElementById('modeToggle').addEventListener('click', ()=>{
+  applyMode(document.body.getAttribute('data-mode')==='dark' ? 'light' : 'dark');
+});
+(function initMode(){
+  let m = 'light';
+  try{
+    m = localStorage.getItem(STORE_KEY+'-mode') ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }catch(e){}
+  applyMode(m);
+})();
+
+loadState();
+if(state.product) applyProductTheme(state.product);
+if(state.started && state.product && state.idx < CHECKS.length && !(state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined))){
+  renderCheck(); show('screen-check');
+} else if(state.started && state.product && state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined && a!==null)){
+  renderResult(); show('screen-result');
+} else if(state.started && !state.product){
+  show('screen-choose');
+}
+</script>
+</body>
+</html>
